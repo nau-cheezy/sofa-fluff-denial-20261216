@@ -3,7 +3,7 @@ exploded stuffing of a plum sofa, pretending it had nothing to do with it.
 
 Standard library only (the PNG is encoded by hand with zlib). The scene
 is rendered at 2x and downsampled for smooth edges, uses a fixed seed,
-and is written to picture.png inside MAKEFUN_OUTPUT_DIR (default
+and is written to entry.png inside MAKEFUN_OUTPUT_DIR (default
 /output). No text appears in the picture.
 """
 
@@ -454,8 +454,8 @@ def main():
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     output_dir.mkdir(parents=True, exist_ok=True)
     png = draw_scene().to_png_bytes()
-    (output_dir / "picture.png").write_bytes(png)
-    print(f"picture.png: {SIZE}x{SIZE}, {len(png)} bytes")
+    (output_dir / "entry.png").write_bytes(png)
+    print(f"entry.png: {SIZE}x{SIZE}, {len(png)} bytes")
 
 
 if __name__ == "__main__":
